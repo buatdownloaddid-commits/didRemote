@@ -1,11 +1,11 @@
 [Desktop Entry]
-Name=RustDesk
+Name=didRemote
 NoDisplay=true
-MimeType=x-scheme-handler/rustdesk;
-TryExec=rustdesk
-Exec=rustdesk %u
-Icon=rustdesk
+MimeType=x-scheme-handler/did_remote;
+TryExec=did_remote
+Exec=did_remote %u
+Icon=did_remote
 Terminal=false
 Type=Application
 StartupNotify=false
-StartupWMClass=rustdesk
+StartupWMClass=did_remote

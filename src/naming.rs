@@ -18,7 +18,7 @@ fn main() {
             api,
             relay,
         }) {
-            Ok(name) => println!("rustdesk-custom_serverd-{}.exe", name),
+            Ok(name) => println!("did_remote-custom_serverd-{}.exe", name),
             Err(e) => println!("{:?}", e),
         }
     }

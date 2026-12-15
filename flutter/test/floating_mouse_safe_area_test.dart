@@ -25,7 +25,7 @@ class _Binding extends Fake implements RustdeskImpl {
 }
 
 void main() {
-  // https://github.com/rustdesk/rustdesk/issues/17517
+  // https://github.com/did_remote/did_remote/issues/17517
   testWidgets('the wheel stays on screen beside a landscape cutout',
       (tester) async {
     tester.view.physicalSize = const Size(900, 400);

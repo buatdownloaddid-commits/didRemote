@@ -221,7 +221,7 @@ fn closest_mode(
         })
 }
 
-// Looked up at run time: Windows 7 has no shcore.dll, and a static import would stop RustDesk
+// Looked up at run time: Windows 7 has no shcore.dll, and a static import would stop didRemote
 // from starting there.
 fn monitor_dpi(monitor: winapi::shared::windef::HMONITOR) -> ResultType<u32> {
     use hbb_common::libloading::os::windows::{Library, LOAD_LIBRARY_SEARCH_SYSTEM32};
@@ -296,7 +296,7 @@ impl PrivacyModeImpl {
         }
     }
 
-    // mainly from https://github.com/rustdesk-org/rustdesk/blob/44c3a52ca8502cf53b58b59db130611778d34dbe/libs/scrap/src/dxgi/mod.rs#L365
+    // mainly from https://github.com/did_remote-org/did_remote/blob/44c3a52ca8502cf53b58b59db130611778d34dbe/libs/scrap/src/dxgi/mod.rs#L365
     fn set_displays(&mut self) {
         self.displays.clear();
         self.virtual_displays.clear();
@@ -620,7 +620,7 @@ impl PrivacyModeImpl {
         if is_virtual_display_added {
             self.restore_plug_out_monitor();
         } else {
-            // https://github.com/rustdesk/rustdesk/pull/12114#issuecomment-2983054370
+            // https://github.com/did_remote/did_remote/pull/12114#issuecomment-2983054370
             // No virtual displays added, we need to change the display combination to force the display settings to be reloaded.
             // This function changes the user behavior of the virtual displays.
             // But it makes the privacy mode more stable.
