@@ -1,0 +1,22 @@
+name: Fix URL
+on: [workflow_dispatch]
+permissions:
+  contents: write
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Balikin link GitHub ke rustdesk
+        run: |
+          grep -rli "github.com/did_remote" --exclude-dir=.git --exclude-dir=.github . | xargs sed -i 's|github.com/did_remote|github.com/rustdesk|g'
+          grep -rli "github.com/didRemote" --exclude-dir=.git --exclude-dir=.github . | xargs sed -i 's|github.com/didRemote|github.com/rustdesk|g'
+          grep -rli "did_remote/hbb_common" --exclude-dir=.git --exclude-dir=.github . | xargs sed -i 's|did_remote/hbb_common|rustdesk/hbb_common|g'
+          echo "Selesai fix"
+      - name: Commit hasil
+        run: |
+          git config user.name "didRemote Bot"
+          git config user.email "bot@didremote.id"
+          git add .
+          git commit -m "Fix github urls back to rustdesk" || echo "nothing"
+          git push
