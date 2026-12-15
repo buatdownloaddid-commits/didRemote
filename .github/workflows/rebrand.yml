@@ -2,6 +2,7 @@ name: Rebrand to didRemote
 on: [workflow_dispatch]
 permissions:
   contents: write
+  workflows: write
 jobs:
   rebrand:
     runs-on: ubuntu-latest
@@ -9,9 +10,9 @@ jobs:
       - uses: actions/checkout@v4
       - name: Ganti nama jadi didRemote
         run: |
-          grep -rli "RustDesk" --exclude-dir=.git . | xargs sed -i 's/RustDesk/didRemote/g'
-          grep -rli "rustdesk" --exclude-dir=.git . | xargs sed -i 's/rustdesk/did_remote/g'
-          grep -rli "com.carriez" --exclude-dir=.git . | xargs sed -i 's/com.carriez/com.did/g'
+          grep -rli "RustDesk" --exclude-dir=.git --exclude-dir=.github . | xargs sed -i 's/RustDesk/didRemote/g'
+          grep -rli "rustdesk" --exclude-dir=.git --exclude-dir=.github . | xargs sed -i 's/rustdesk/did_remote/g'
+          grep -rli "com.carriez" --exclude-dir=.git --exclude-dir=.github . | xargs sed -i 's/com.carriez/com.did/g'
           echo "Selesai rebrand"
       - name: Commit hasil
         run: |
