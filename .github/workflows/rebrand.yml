@@ -1,6 +1,7 @@
-
 name: Rebrand to didRemote
 on: [workflow_dispatch]
+permissions:
+  contents: write
 jobs:
   rebrand:
     runs-on: ubuntu-latest
